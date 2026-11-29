@@ -21,7 +21,7 @@ const Login = lazy(() => import("./pages/Login.jsx"));
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
       <ToastProvider>
       <AuthProvider>
         <Suspense fallback={null}>

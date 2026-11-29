@@ -45,6 +45,13 @@ npm run dev                         # http://localhost:5173
 The Vite dev server proxies `/api` to `http://localhost:8000`, so no CORS or env setup is needed.
 To run the UI without the backend, on in-browser mock data, start it with `VITE_USE_MOCK_API=true`.
 
+## Static demo (GitHub Pages)
+
+`.github/workflows/pages.yml` builds the frontend in mock mode and publishes it on every push to `main`, at
+https://lahariakondi.github.io/elderly_health_risk_prediction/. The demo has no backend, so it uses in-browser
+synthetic data, has no login, and can't run new assessments (that needs the trained model). One-time setup: in the
+repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
+
 ## Deploy online (GitHub + Render)
 
 The app ships as **one Docker container**: FastAPI serves both the API and the built React app, so a single URL works on
