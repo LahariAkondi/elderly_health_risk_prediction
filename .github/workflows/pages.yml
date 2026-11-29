@@ -29,7 +29,7 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
-      # Login: set DEMO_USERNAME and DEMO_PASSWORD under Settings > Secrets and variables > Actions.
+      # Login: set DEMO_USERNAME (e.g. "admin,lahari" for several users) and DEMO_PASSWORD under Settings > Secrets and variables > Actions.
       # Only a SHA-256 of the password goes into the site. Without the secrets, the demo has no login.
       - name: Build
         env:

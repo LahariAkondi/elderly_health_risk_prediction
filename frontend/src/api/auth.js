@@ -4,13 +4,13 @@ import { request } from "./http.js";
 
 /*
  * Mock mode (the static GitHub Pages demo) has no backend, so sign-in is checked in the browser
- * against VITE_DEMO_USERNAME and VITE_DEMO_PASSWORD_SHA256 (a hex SHA-256 of the password), set at
- * build time. This only keeps casual visitors out; it is not real security, since everything a
+ * against VITE_DEMO_USERNAME (one name, or several separated by commas) and VITE_DEMO_PASSWORD_SHA256
+ * (a hex SHA-256 of the password every one of those names shares), set at build time. This only keeps casual visitors out; it is not real security, since everything a
  * static site does can be read in its JavaScript. Without those variables, mock mode stays open.
  */
-const DEMO_USER = import.meta.env.VITE_DEMO_USERNAME || "";
+const DEMO_USERS = (import.meta.env.VITE_DEMO_USERNAME || "").split(",").map((u) => u.trim()).filter(Boolean);
 const DEMO_HASH = (import.meta.env.VITE_DEMO_PASSWORD_SHA256 || "").trim().toLowerCase();
-const DEMO_AUTH = Boolean(DEMO_USER && DEMO_HASH);
+const DEMO_AUTH = Boolean(DEMO_USERS.length && DEMO_HASH);
 const SESSION_KEY = "ehr:demo-session";
 
 async function sha256Hex(text) {
@@ -38,12 +38,13 @@ function writeSession(username) {
 const mockAuthApi = {
   me: async () => {
     if (!DEMO_AUTH) return { authEnabled: false, authenticated: true, username: null };
-    const username = readSession() === DEMO_USER ? DEMO_USER : null;
+    const saved = readSession();
+    const username = DEMO_USERS.includes(saved) ? saved : null;
     return { authEnabled: true, authenticated: Boolean(username), username };
   },
   login: async (username, password) => {
     if (!DEMO_AUTH) return { authEnabled: false, authenticated: true, username: null };
-    if (username !== DEMO_USER || (await sha256Hex(password)) !== DEMO_HASH) {
+    if (!DEMO_USERS.includes(username) || (await sha256Hex(password)) !== DEMO_HASH) {
       throw new ApiError({ status: 401, code: "INVALID_CREDENTIALS", message: "Incorrect username or password." });
     }
     writeSession(username);
