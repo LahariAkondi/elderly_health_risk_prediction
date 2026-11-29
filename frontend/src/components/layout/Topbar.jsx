@@ -1,11 +1,15 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Menu, Search, ClipboardPlus, Database } from "lucide-react";
+import { Menu, Search, ClipboardPlus, Database, LogOut } from "lucide-react";
+import { useAuth } from "../../auth/AuthContext.jsx";
+import { initials } from "../../lib/format.js";
 import { Button } from "../ui/Button.jsx";
 
 export function Topbar({ onOpenMenu }) {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
+  const { authEnabled, username, logout } = useAuth();
+  const displayName = username || "Demo reviewer";
 
   function submit(e) {
     e.preventDefault();
@@ -63,17 +67,31 @@ export function Topbar({ onOpenMenu }) {
               <ClipboardPlus aria-hidden="true" />
             </Button>
           </span>
-          <div className="hidden items-center gap-2.5 border-l border-line pl-3 lg:flex">
+          <div className="flex items-center gap-2.5 border-l border-line pl-3">
             <span
-              className="grid size-8 place-items-center rounded-full bg-ink text-[11.5px] font-semibold text-white"
+              className="hidden size-8 place-items-center rounded-full bg-ink text-[11.5px] font-semibold text-white lg:grid"
               aria-hidden="true"
             >
-              DR
+              {initials(displayName)}
             </span>
-            <div className="leading-tight">
-              <p className="text-[13px] font-semibold text-ink">Demo reviewer</p>
+            <div className="hidden leading-tight lg:block">
+              <p className="text-[13px] font-semibold text-ink">{displayName}</p>
               <p className="text-[12px] text-ink-3">Research workspace</p>
             </div>
+            {authEnabled && (
+              <button
+                type="button"
+                onClick={async () => {
+                  await logout();
+                  navigate("/login", { replace: true });
+                }}
+                className="grid size-9 place-items-center rounded-control text-ink-3 hover:bg-surface hover:text-ink"
+                aria-label="Sign out"
+                title="Sign out"
+              >
+                <LogOut className="size-[18px]" />
+              </button>
+            )}
           </div>
         </div>
       </div>

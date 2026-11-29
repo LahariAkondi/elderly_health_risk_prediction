@@ -22,8 +22,20 @@ class Settings(BaseSettings):
     seed_demo_data: bool = True
     # Built frontend (Vite `dist`). When it exists, the API also serves the web app from "/".
     frontend_dist: Path = BACKEND_DIR / "static"
+    # Login. Auth is ON when both username and password are set (e.g. in Render's Environment tab),
+    # OFF otherwise (convenient for local development and tests).
+    app_username: str = ""
+    app_password: str = ""
+    # Secret that signs session cookies. If empty, a random one is generated per process
+    # (everyone is signed out on restart). Set it in production.
+    session_secret: str = ""
+    session_hours: int = 12
     # Days after which a patient is flagged as due for reassessment (mirrors the frontend).
     reassess_after_days: int = 45
+
+    @property
+    def auth_enabled(self) -> bool:
+        return bool(self.app_username and self.app_password)
 
     @property
     def cors_origin_list(self) -> list[str]:

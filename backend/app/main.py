@@ -11,14 +11,16 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
-from fastapi.responses import FileResponse
+from fastapi import Request
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
 from ml.predictor import ModelNotAvailableError, RiskPredictor
 
-from .api.routes import assessments, patients, system
+from .api.routes import assessments, auth, patients, system
 from .config import Settings, get_settings
+from .core.auth import COOKIE_NAME, SessionSigner
 from .core.errors import AppError, register_error_handlers
 from .database import Database
 from .services import seed as seed_service
@@ -64,6 +66,20 @@ def create_app(settings: Settings | None = None, predictor: RiskPredictor | None
         lifespan=lifespan,
     )
     app.state.settings = settings
+    app.state.signer = SessionSigner(settings.session_secret, settings.session_hours * 3600)
+    public_api = {f"{settings.api_prefix}/{p}" for p in ("health", "auth/login", "auth/logout", "auth/me")}
+
+    @app.middleware("http")
+    async def require_login(request: Request, call_next):
+        # Protect every API endpoint except health (Render's check) and the auth endpoints.
+        # The web app's static files stay public so the login page can load.
+        path = request.url.path
+        if settings.auth_enabled and path.startswith(settings.api_prefix) and path not in public_api:
+            if app.state.signer.verify(request.cookies.get(COOKIE_NAME)) is None:
+                return JSONResponse(status_code=401, content={"error": {
+                    "code": "UNAUTHENTICATED", "message": "Sign in to continue.", "details": None}})
+        return await call_next(request)
+
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
@@ -71,7 +87,7 @@ def create_app(settings: Settings | None = None, predictor: RiskPredictor | None
         allow_headers=["*"],
     )
     register_error_handlers(app)
-    for router in (system.router, patients.router, assessments.router):
+    for router in (system.router, auth.router, patients.router, assessments.router):
         app.include_router(router, prefix=settings.api_prefix)
 
     dist = settings.frontend_dist.resolve()

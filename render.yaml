@@ -15,3 +15,11 @@ services:
         value: "true"
       - key: REASSESS_AFTER_DAYS
         value: "45"
+      # Login: set these two in the Render dashboard (Environment tab). Not stored in Git.
+      - key: APP_USERNAME
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
+      # Random secret that signs session cookies; Render generates it once.
+      - key: SESSION_SECRET
+        generateValue: true

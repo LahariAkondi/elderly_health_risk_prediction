@@ -1,7 +1,8 @@
-import { lazy } from "react";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AppShell } from "./components/layout/AppShell.jsx";
 import { ToastProvider } from "./components/ui/Toast.jsx";
+import { AuthProvider, RequireAuth } from "./auth/AuthContext.jsx";
 
 // Each page is its own chunk, so the first load only fetches what it needs.
 const Dashboard = lazy(() => import("./pages/Dashboard.jsx"));
@@ -15,14 +16,24 @@ const AssessmentHistory = lazy(() => import("./pages/AssessmentHistory.jsx"));
 const Reports = lazy(() => import("./pages/Reports.jsx"));
 const SettingsPage = lazy(() => import("./pages/Settings.jsx"));
 const NotFound = lazy(() => import("./pages/NotFound.jsx"));
+const Login = lazy(() => import("./pages/Login.jsx"));
 
 
 export default function App() {
   return (
     <BrowserRouter>
       <ToastProvider>
+      <AuthProvider>
+        <Suspense fallback={null}>
         <Routes>
-          <Route element={<AppShell />}>
+          <Route path="login" element={<Login />} />
+          <Route
+            element={
+              <RequireAuth>
+                <AppShell />
+              </RequireAuth>
+            }
+          >
             <Route index element={<Dashboard />} />
             <Route path="patients" element={<PatientList />} />
             <Route path="patients/new" element={<PatientCreate />} />
@@ -36,6 +47,8 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
+        </Suspense>
+      </AuthProvider>
       </ToastProvider>
     </BrowserRouter>
   );

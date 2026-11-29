@@ -36,6 +36,10 @@ export async function request(path, { method = "GET", body, signal } = {}) {
   const data = await res.json().catch(() => null);
 
   if (!res.ok) {
+    // Session missing or expired: tell the app to show the login page.
+    if (res.status === 401 && data?.error?.code === "UNAUTHENTICATED") {
+      window.dispatchEvent(new Event("ehr:auth-expired"));
+    }
     if (data?.error) throw new ApiError({ status: res.status, ...data.error });
     if (Array.isArray(data?.detail)) {
       throw new ApiError({
