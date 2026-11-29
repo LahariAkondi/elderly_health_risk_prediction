@@ -1,0 +1,112 @@
+{
+  "generator": "ml.generate_dataset",
+  "synthetic": true,
+  "rows": 6000,
+  "seed": 42,
+  "class_shares_target": {
+    "low": 0.45,
+    "moderate": 0.35,
+    "high": 0.2
+  },
+  "class_counts": {
+    "low": 2641,
+    "moderate": 2168,
+    "high": 1191
+  },
+  "latent_score_cutpoints": {
+    "low_moderate": 1.8371,
+    "moderate_high": 3.3061
+  },
+  "label_noise_rate": 0.03,
+  "labels_flipped": 170,
+  "missing_rate": 0.04,
+  "missing_columns": [
+    "heart_rate",
+    "glucose_mg_dl",
+    "sleep_hours",
+    "spo2",
+    "activity_level",
+    "alcohol_use"
+  ],
+  "risk_weights": {
+    "age_per_year_over_60": 0.045,
+    "fall": 0.35,
+    "polypharmacy_5plus": 0.5,
+    "polypharmacy_9plus": 0.3,
+    "spo2_below_92": 0.55,
+    "spo2_92_to_94": 0.25,
+    "systolic_160plus": 0.35,
+    "systolic_140_to_159": 0.15,
+    "systolic_below_100": 0.3,
+    "glucose_200plus": 0.35,
+    "glucose_140_to_199": 0.15,
+    "activity": {
+      "Sedentary": 0.5,
+      "Light": 0.2,
+      "Moderate": 0.0,
+      "Active": -0.25
+    },
+    "sleep_below_6_or_above_9": 0.2,
+    "smoking": {
+      "Never": 0.0,
+      "Former": 0.1,
+      "Current": 0.35
+    },
+    "alcohol_heavy": 0.25,
+    "per_condition": 0.12,
+    "has_heart_disease": 0.2,
+    "has_lung_disease": 0.2,
+    "has_cognitive_impairment": 0.35,
+    "has_ckd": 0.15,
+    "has_stroke_history": 0.2,
+    "uses_mobility_aid": 0.35,
+    "lives_alone": 0.15,
+    "bmi_below_18_5": 0.35,
+    "bmi_35plus": 0.2,
+    "falls_and_lives_alone": 0.25,
+    "cognitive_and_lives_alone": 0.2,
+    "noise_sd": 0.35
+  },
+  "columns": [
+    "record_id",
+    "age",
+    "height_cm",
+    "weight_kg",
+    "systolic_bp",
+    "diastolic_bp",
+    "heart_rate",
+    "spo2",
+    "glucose_mg_dl",
+    "sleep_hours",
+    "falls_12m",
+    "medication_count",
+    "condition_count",
+    "has_hypertension",
+    "has_diabetes",
+    "has_heart_disease",
+    "has_lung_disease",
+    "has_stroke_history",
+    "has_ckd",
+    "has_cognitive_impairment",
+    "has_arthritis",
+    "has_osteoporosis",
+    "lives_alone",
+    "uses_mobility_aid",
+    "gender",
+    "activity_level",
+    "smoking_status",
+    "alcohol_use",
+    "risk_category"
+  ],
+  "condition_flags": [
+    "has_hypertension",
+    "has_diabetes",
+    "has_heart_disease",
+    "has_lung_disease",
+    "has_stroke_history",
+    "has_ckd",
+    "has_cognitive_impairment",
+    "has_arthritis",
+    "has_osteoporosis"
+  ]
+}

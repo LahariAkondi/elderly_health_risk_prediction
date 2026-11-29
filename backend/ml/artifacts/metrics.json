@@ -1,0 +1,364 @@
+{
+  "model_name": "logistic_regression",
+  "model_label": "Multinomial logistic regression",
+  "model_version": "2026.11.20-logistic-regression-6051ba3f",
+  "trained_at": "2026-11-20T09:37:02.414629+00:00",
+  "classes": [
+    "low",
+    "moderate",
+    "high"
+  ],
+  "features": [
+    "age",
+    "bmi",
+    "systolic_bp",
+    "diastolic_bp",
+    "heart_rate",
+    "spo2",
+    "glucose_mg_dl",
+    "sleep_hours",
+    "falls_12m",
+    "medication_count",
+    "condition_count",
+    "has_hypertension",
+    "has_diabetes",
+    "has_heart_disease",
+    "has_lung_disease",
+    "has_stroke_history",
+    "has_ckd",
+    "has_cognitive_impairment",
+    "has_arthritis",
+    "has_osteoporosis",
+    "lives_alone",
+    "uses_mobility_aid",
+    "gender",
+    "activity_level",
+    "smoking_status",
+    "alcohol_use"
+  ],
+  "raw_columns": [
+    "age",
+    "height_cm",
+    "weight_kg",
+    "systolic_bp",
+    "diastolic_bp",
+    "heart_rate",
+    "spo2",
+    "glucose_mg_dl",
+    "sleep_hours",
+    "falls_12m",
+    "medication_count",
+    "condition_count",
+    "has_hypertension",
+    "has_diabetes",
+    "has_heart_disease",
+    "has_lung_disease",
+    "has_stroke_history",
+    "has_ckd",
+    "has_cognitive_impairment",
+    "has_arthritis",
+    "has_osteoporosis",
+    "lives_alone",
+    "uses_mobility_aid",
+    "gender",
+    "activity_level",
+    "smoking_status",
+    "alcohol_use"
+  ],
+  "metrics": {
+    "accuracy": 0.8083333333333333,
+    "balanced_accuracy": 0.8169019073905223,
+    "precision_macro": 0.809894228140997,
+    "recall_macro": 0.8169019073905223,
+    "f1_macro": 0.8132208498206622,
+    "f1_weighted": 0.8082678050362044,
+    "quadratic_weighted_kappa": 0.8317250558539716,
+    "roc_auc_ovr_macro": 0.9302650612100832,
+    "log_loss": 0.46134107959830656,
+    "brier_multiclass": 0.2784079593236269,
+    "expected_calibration_error": 0.019942325581994116,
+    "per_class": {
+      "low": {
+        "precision": 0.8529980657640233,
+        "recall": 0.8352272727272727,
+        "f1": 0.8440191387559809,
+        "support": 528
+      },
+      "moderate": {
+        "precision": 0.7373271889400922,
+        "recall": 0.7373271889400922,
+        "f1": 0.7373271889400922,
+        "support": 434
+      },
+      "high": {
+        "precision": 0.8393574297188755,
+        "recall": 0.8781512605042017,
+        "f1": 0.8583162217659137,
+        "support": 238
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "low",
+        "moderate",
+        "high"
+      ],
+      "matrix": [
+        [
+          441,
+          87,
+          0
+        ],
+        [
+          74,
+          320,
+          40
+        ],
+        [
+          2,
+          27,
+          209
+        ]
+      ]
+    },
+    "test_size": 1200
+  },
+  "cv_results": {
+    "logistic_regression": {
+      "label": "Multinomial logistic regression",
+      "cv_f1_macro": 0.8205363001416999,
+      "cv_f1_macro_std": 0.014439480580448916,
+      "cv_accuracy": 0.82,
+      "cv_balanced_accuracy": 0.8245193201445133,
+      "best_params": {
+        "C": 1.0
+      },
+      "fit_seconds": 3.5
+    },
+    "random_forest": {
+      "label": "Random forest",
+      "cv_f1_macro": 0.8098430897221511,
+      "cv_f1_macro_std": 0.012332566821865159,
+      "cv_accuracy": 0.81125,
+      "cv_balanced_accuracy": 0.8060095719879978,
+      "best_params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "fit_seconds": 6.3
+    },
+    "hist_gradient_boosting": {
+      "label": "Histogram gradient boosting",
+      "cv_f1_macro": 0.8119849280422891,
+      "cv_f1_macro_std": 0.011603731777521714,
+      "cv_accuracy": 0.813125,
+      "cv_balanced_accuracy": 0.8101567892184478,
+      "best_params": {
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "max_iter": 200
+      },
+      "fit_seconds": 18.5
+    }
+  },
+  "global_importance": [
+    {
+      "feature": "age",
+      "label": "Age",
+      "mean_abs_shap": 9.19,
+      "permutation_importance": 0.0999,
+      "permutation_importance_std": 0.012
+    },
+    {
+      "feature": "falls_12m",
+      "label": "Falls in past 12 months",
+      "mean_abs_shap": 8.239,
+      "permutation_importance": 0.0859,
+      "permutation_importance_std": 0.0148
+    },
+    {
+      "feature": "medication_count",
+      "label": "Number of medications",
+      "mean_abs_shap": 6.103,
+      "permutation_importance": 0.0508,
+      "permutation_importance_std": 0.0053
+    },
+    {
+      "feature": "condition_count",
+      "label": "Number of medical conditions",
+      "mean_abs_shap": 5.866,
+      "permutation_importance": 0.0327,
+      "permutation_importance_std": 0.0083
+    },
+    {
+      "feature": "activity_level",
+      "label": "Activity level",
+      "mean_abs_shap": 5.373,
+      "permutation_importance": 0.0471,
+      "permutation_importance_std": 0.0059
+    },
+    {
+      "feature": "uses_mobility_aid",
+      "label": "Uses a mobility aid",
+      "mean_abs_shap": 3.43,
+      "permutation_importance": 0.0319,
+      "permutation_importance_std": 0.0054
+    },
+    {
+      "feature": "lives_alone",
+      "label": "Lives alone",
+      "mean_abs_shap": 3.409,
+      "permutation_importance": 0.0193,
+      "permutation_importance_std": 0.0059
+    },
+    {
+      "feature": "has_cognitive_impairment",
+      "label": "Cognitive impairment",
+      "mean_abs_shap": 2.903,
+      "permutation_importance": 0.0197,
+      "permutation_importance_std": 0.0049
+    },
+    {
+      "feature": "smoking_status",
+      "label": "Smoking status",
+      "mean_abs_shap": 2.262,
+      "permutation_importance": 0.0106,
+      "permutation_importance_std": 0.004
+    },
+    {
+      "feature": "has_lung_disease",
+      "label": "Chronic lung disease",
+      "mean_abs_shap": 2.127,
+      "permutation_importance": 0.0124,
+      "permutation_importance_std": 0.0039
+    },
+    {
+      "feature": "has_heart_disease",
+      "label": "Heart disease",
+      "mean_abs_shap": 2.121,
+      "permutation_importance": 0.011,
+      "permutation_importance_std": 0.0032
+    },
+    {
+      "feature": "spo2",
+      "label": "Oxygen saturation (SpO\u2082)",
+      "mean_abs_shap": 2.018,
+      "permutation_importance": 0.0116,
+      "permutation_importance_std": 0.0057
+    },
+    {
+      "feature": "has_diabetes",
+      "label": "Diabetes",
+      "mean_abs_shap": 1.375,
+      "permutation_importance": 0.0026,
+      "permutation_importance_std": 0.0019
+    },
+    {
+      "feature": "systolic_bp",
+      "label": "Systolic blood pressure",
+      "mean_abs_shap": 1.31,
+      "permutation_importance": 0.0025,
+      "permutation_importance_std": 0.0044
+    },
+    {
+      "feature": "has_ckd",
+      "label": "Chronic kidney disease",
+      "mean_abs_shap": 1.139,
+      "permutation_importance": 0.0028,
+      "permutation_importance_std": 0.003
+    },
+    {
+      "feature": "has_stroke_history",
+      "label": "Previous stroke",
+      "mean_abs_shap": 1.056,
+      "permutation_importance": 0.0059,
+      "permutation_importance_std": 0.0034
+    },
+    {
+      "feature": "sleep_hours",
+      "label": "Sleep duration",
+      "mean_abs_shap": 0.958,
+      "permutation_importance": -0.0049,
+      "permutation_importance_std": 0.0034
+    },
+    {
+      "feature": "alcohol_use",
+      "label": "Alcohol use",
+      "mean_abs_shap": 0.958,
+      "permutation_importance": 0.0072,
+      "permutation_importance_std": 0.0028
+    },
+    {
+      "feature": "glucose_mg_dl",
+      "label": "Blood glucose",
+      "mean_abs_shap": 0.553,
+      "permutation_importance": 0.0008,
+      "permutation_importance_std": 0.0036
+    },
+    {
+      "feature": "has_arthritis",
+      "label": "Arthritis",
+      "mean_abs_shap": 0.448,
+      "permutation_importance": -0.0006,
+      "permutation_importance_std": 0.0023
+    },
+    {
+      "feature": "gender",
+      "label": "Gender",
+      "mean_abs_shap": 0.42,
+      "permutation_importance": 0.001,
+      "permutation_importance_std": 0.0023
+    },
+    {
+      "feature": "diastolic_bp",
+      "label": "Diastolic blood pressure",
+      "mean_abs_shap": 0.374,
+      "permutation_importance": -0.0027,
+      "permutation_importance_std": 0.0014
+    },
+    {
+      "feature": "bmi",
+      "label": "BMI",
+      "mean_abs_shap": 0.289,
+      "permutation_importance": -0.0008,
+      "permutation_importance_std": 0.0015
+    },
+    {
+      "feature": "heart_rate",
+      "label": "Heart rate",
+      "mean_abs_shap": 0.264,
+      "permutation_importance": 0.0001,
+      "permutation_importance_std": 0.0023
+    },
+    {
+      "feature": "has_hypertension",
+      "label": "Hypertension",
+      "mean_abs_shap": 0.231,
+      "permutation_importance": 0.0009,
+      "permutation_importance_std": 0.0007
+    },
+    {
+      "feature": "has_osteoporosis",
+      "label": "Osteoporosis",
+      "mean_abs_shap": 0.231,
+      "permutation_importance": 0.0001,
+      "permutation_importance_std": 0.0018
+    }
+  ],
+  "dataset": {
+    "file": "synthetic_elderly_health.csv",
+    "rows": 6000,
+    "train_rows": 4800,
+    "test_rows": 1200,
+    "sha256_prefix": "6051ba3f",
+    "class_counts": {
+      "low": 2641,
+      "moderate": 2168,
+      "high": 1191
+    },
+    "synthetic": true,
+    "generator_seed": 42
+  },
+  "explainer_base_value": 45.62047103742595,
+  "total_seconds": 72.9
+}

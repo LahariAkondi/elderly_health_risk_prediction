@@ -1,0 +1,17 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# In Render: New > Blueprint > select this repository > Apply.
+services:
+  - type: web
+    name: elder-health-risk
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      # Recreate the 24 synthetic demo patients whenever the database is empty
+      # (the free plan has no persistent disk, so this happens after each restart).
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: REASSESS_AFTER_DAYS
+        value: "45"

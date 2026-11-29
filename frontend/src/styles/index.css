@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens: "Clinical Calm"
+ * Cool clinical neutrals, one deep-teal brand colour, and a validated
+ * three-step risk scale (blue → ochre → brick) that stays distinguishable
+ * under colour-vision deficiency. Risk colour is always paired with an icon + label.
+ */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-canvas: #f3f5f6;
+  --color-surface: #ffffff;
+  --color-sunken: #f7f9fa;
+  --color-line: #e2e7ea;
+  --color-line-strong: #cfd6db;
+
+  --color-ink: #15222b;
+  --color-ink-2: #4a5966;
+  --color-ink-3: #74828d;
+
+  --color-brand: #0e5e5a;
+  --color-brand-hover: #0a4a47;
+  --color-brand-soft: #e3f0ee;
+  --color-brand-ink: #0b4d4a;
+
+  /* Validated risk scale (all-pairs CVD ΔE ≥ 12, ≥ 3:1 on white) */
+  --color-risk-low: #3a7bc8;
+  --color-risk-low-soft: #e8f0fa;
+  --color-risk-low-ink: #24589a;
+  --color-risk-moderate: #c98500;
+  --color-risk-moderate-soft: #fbf2df;
+  --color-risk-moderate-ink: #8a5a00;
+  --color-risk-high: #c2413a;
+  --color-risk-high-soft: #fbe9e7;
+  --color-risk-high-ink: #962c26;
+
+  --radius-control: 8px;
+  --radius-card: 14px;
+
+  --shadow-pop: 0 12px 32px -12px rgb(21 34 43 / 0.22), 0 2px 6px -2px rgb(21 34 43 / 0.08);
+
+  /* fill-mode backwards (not both): a transform left on the page wrapper would turn it into the
+     containing block for position:fixed children, pinning sticky action bars to the page instead of the viewport. */
+  --animate-rise: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --animate-grow: grow 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 180ms ease-out both;
+  --animate-slide-in: slide-in 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-in {
+    from { transform: translateX(-100%); }
+    to { transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.015em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-brand-soft);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Recharts focus outline on SVG wrappers is noisy; keyboard focus is handled by our controls. */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}
