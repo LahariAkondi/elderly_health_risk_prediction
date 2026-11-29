@@ -29,10 +29,19 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
-      - run: npm run build
+      # Login: set DEMO_USERNAME and DEMO_PASSWORD under Settings > Secrets and variables > Actions.
+      # Only a SHA-256 of the password goes into the site. Without the secrets, the demo has no login.
+      - name: Build
         env:
           VITE_USE_MOCK_API: "true"
           VITE_BASE: /${{ github.event.repository.name }}/
+          VITE_DEMO_USERNAME: ${{ secrets.DEMO_USERNAME }}
+          DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+        run: |
+          if [ -n "$DEMO_PASSWORD" ]; then
+            export VITE_DEMO_PASSWORD_SHA256=$(printf '%s' "$DEMO_PASSWORD" | sha256sum | cut -d' ' -f1)
+          fi
+          npm run build
       # Pages has no SPA rewrites: serve the app for deep links like /patients/3 too.
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3

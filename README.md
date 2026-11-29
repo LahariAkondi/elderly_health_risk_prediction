@@ -49,8 +49,12 @@ To run the UI without the backend, on in-browser mock data, start it with `VITE_
 
 `.github/workflows/pages.yml` builds the frontend in mock mode and publishes it on every push to `main`, at
 https://lahariakondi.github.io/elderly_health_risk_prediction/. The demo has no backend, so it uses in-browser
-synthetic data, has no login, and can't run new assessments (that needs the trained model). One-time setup: in the
+synthetic data and can't run new assessments (that needs the trained model). One-time setup: in the
 repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
+
+**Demo login.** Add repository secrets `DEMO_USERNAME` and `DEMO_PASSWORD` (**Settings > Secrets and variables >
+Actions**) and re-run the workflow. The password is checked in the browser against a SHA-256 hash built into the
+site, so it keeps casual visitors out but is not real security; use a long password you don't use anywhere else.
 
 ## Deploy online (GitHub + Render)
 
