@@ -29,14 +29,16 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
-      # Login: set DEMO_USERNAME (e.g. "admin,lahari" for several users) and DEMO_PASSWORD under Settings > Secrets and variables > Actions.
-      # Only a SHA-256 of the password goes into the site. Without the secrets, the demo has no login.
+      # Login: users admin and lahari, shared password admin123 (stored here only as its SHA-256).
+      # To override, set repository secrets DEMO_USERNAME (comma-separated) and DEMO_PASSWORD
+      # under Settings > Secrets and variables > Actions.
       - name: Build
         env:
           VITE_USE_MOCK_API: "true"
           VITE_BASE: /${{ github.event.repository.name }}/
-          VITE_DEMO_USERNAME: ${{ secrets.DEMO_USERNAME }}
+          VITE_DEMO_USERNAME: ${{ secrets.DEMO_USERNAME || 'admin,lahari' }}
           DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+          VITE_DEMO_PASSWORD_SHA256: 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9
         run: |
           if [ -n "$DEMO_PASSWORD" ]; then
             export VITE_DEMO_PASSWORD_SHA256=$(printf '%s' "$DEMO_PASSWORD" | sha256sum | cut -d' ' -f1)
